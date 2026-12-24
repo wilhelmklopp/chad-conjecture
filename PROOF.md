@@ -1,0 +1,64 @@
+# Notes on the proofs
+
+How the proofs in this repository go. The statements and their scope are in `README.md`. "The paper" is
+the accompanying paper with its supplement; the proof of Theorems S and B there follows this one.
+
+## Theorems S and B (`Shepp/`)
+
+Coefficients live on wildly different scales, so that the records of |a_l|, read from the right and from
+the left, decide where the real zeros are.
+
+- `Law.lean`: one variable x, uniform on [−1, 1], gives a coefficient. Block k is
+  cut(k+1) < |x| ≤ cut(k), and there the coefficient is sign(x) · exp(H_k − exp(M_k |x|)). The heights H_k
+  grow so fast that lower blocks are negligible in the degree where block k is used.
+- `Zeros.lean`: for each record there is a point where its term outweighs all others together. Sign
+  changes between neighbouring records give zeros by the intermediate value theorem.
+- `Records.lean`: the place j is a record inside the block with probability at least
+  (1 − (1−q)^s − ε)/s, with s the number of places from j to the end, q the probability of block k or
+  higher and ε that of the bad event. Sum over s and use Σ (1−q)^s/s ≤ log(1/q). Changing the sign of
+  one coefficient shows that each pair of neighbouring records has opposite signs half of the time.
+- `Block.lean`: the resulting bound for one degree. `Main.lean`: the theorems.
+- `Upper.lean`, `RecordsUpper.lean`, `TheoremB.lean`: the matching upper bound for the laws of Theorem B, by
+  Rolle's theorem between neighbouring records.
+- `Measurability.lean`: the number of distinct zeros is a measurable function of the coefficients.
+
+## Theorem U (`Shepp/Ceiling/`)
+
+The coefficients act as kicks at times 0, 1, 2, … on a particle at rest. By Descartes' rule for
+P(x)/(1−x)² the zeros in (0, 1) are at most the passages of the particle through 0, and the other zeros
+are reduced to these by symmetry. For fixed magnitudes in random order with random signs, the passages
+are compared with those for kicks at independent uniform times.
+
+- `Descartes.lean`, `Reduction.lean`: from random polynomials to fixed magnitudes.
+- `Increment.lean`: adding the k-th kick raises the mean number of passages by F^d/(2k). The final
+  induction (`Main.lean`) adds one kick at a time.
+- `Continuous.lean`: for uniform times the increment is F^c/(2k), and for each set b of k ≥ 2 magnitudes
+  without a rational linear relation
+  F^c = 4 E|S|f(S) + 2 (k g(b) − Σ_i g(b without b_i)), where S = Σ ±b_j, f is the density of Σ b_j U_j
+  with U_j uniform on [−1, 1], and g is the probability of a passage after time 1. The last two terms
+  telescope.
+- `Key.lean`: E|S|f(S) ≤ 1/4. If P(|Σ_{j≠i} b_j U_j| ≤ b_i) ≥ 1/2 for some i this follows from
+  log-concavity. Otherwise a second-moment argument on the slice Σ b_j U_j = 0 is used, which needs
+  f(0)·‖b‖ ≤ 0.7 (`DensityBound.lean`, by Fourier inversion; the paper quotes Ball's theorem).
+- `Density.lean`, `Slice.lean`: these densities are even, unimodal and log-concave, and the slice can be
+  computed with any coordinate.
+- `Coupling.lean`, `Insertion.lean`, `Swap.lean`, `SmallEntries.lean`, `Comparison.lean`: the comparison
+  F^d ≤ F^c + C k^(−1/24). A magnitude that is not small is inserted at a random place; if all are small,
+  neighbouring places are swapped. For small magnitudes the mean of |Z|, Z = Σ b_j U_j, is bounded by
+  (2/3) f(0) Σ b_j² / (1 − 2ρ f(0)), with ρ the largest magnitude and 2ρ f(0) < 1, by integration by parts
+  and log-concavity. The paper follows the same steps with explicit constants, which gives 30.
+
+## The exact bound for n ≤ 5 (`Shepp/Small/`)
+
+By the increment formula it is enough, for n ≤ 4, that F^d(b) ≤ 1 for every set b of at most five
+magnitudes. For six magnitudes this fails; there F^d(b) + 2 A(b) ≤ 3 is used, with A(b) the mean of F^d over
+the three-element subsets of b (`Fd_six_le` in `DegreeFive.lean`).
+
+F^d(b) counts triples (last magnitude, signs, order of the others), each given by four linear
+inequalities in b. `Checker.lean` proves a small checker correct: the cone of ordered magnitudes is cut
+along edges into simplicial cones; at each leaf the triples with a form that is ≤ 0 at all corners are
+dropped and the rest is counted. `Fast.lean` does the same with all coefficients at one corner packed into
+one large natural number, which makes the check fast enough for five and six magnitudes. The trees in
+`Certificates.lean` and `CertificateSix.lean` (2, 12, 219 and 1,861 leaves for three to six magnitudes)
+were found by a search outside Lean and are not trusted: the checkers are evaluated by Lean's kernel
+(`decide +kernel`, no extra axiom). Each of the two files takes well under a minute.
