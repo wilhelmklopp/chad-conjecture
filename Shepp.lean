@@ -12,3 +12,7 @@ import Shepp.TheoremB
 import Shepp.Ceiling.Main
 import Shepp.Small.Main
 import Shepp.Small.DegreeFive
+import Shepp.Exponents.Theorem
+import Shepp.Graded
+import Shepp.Signs.Main
+import Shepp.Signs.Mult

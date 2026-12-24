@@ -19,3 +19,12 @@ import Shepp
 #print axioms Shepp.meanPass_le_half_harmonic_five
 #print axioms Shepp.expectedZeros_le_two_harmonic_five
 #print axioms Shepp.expectedZeros_five_le
+#print axioms Shepp.expectedRootsMult_le_harmonic
+#print axioms Shepp.exists_lt_expectedRootsMult
+#print axioms Shepp.iSup_expectedRoots
+#print axioms Shepp.ae_simple_roots
+#print axioms Shepp.measurable_encard_roots
+#print axioms Shepp.Graded.graded_one
+#print axioms Shepp.signs_mean_le
+#print axioms Shepp.expectedZeros_signLaw_le
+#print axioms Shepp.signs_mean_roots_le

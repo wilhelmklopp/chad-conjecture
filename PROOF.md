@@ -62,3 +62,41 @@ one large natural number, which makes the check fast enough for five and six mag
 `Certificates.lean` and `CertificateSix.lean` (2, 12, 219 and 1,861 leaves for three to six magnitudes)
 were found by a search outside Lean and are not trusted: the checkers are evaluated by Lean's kernel
 (`decide +kernel`, no extra axiom). Each of the two files takes well under a minute.
+
+## Random exponents (`Shepp/Exponents/`)
+
+The sum Σ ε_i a_i x^{T_i} is treated like a polynomial: the coefficients act as kicks at the random times
+T_i, and by a Descartes argument the zeros in (0, 1) are at most the passages of the particle.
+
+- `Crossings.lean`, `Path.lean`, `Roots.lean`: passages, the increment formula for one more kick, and the
+  way from passages to zeros, for all magnitudes.
+- `Deletion.lean`: it is enough that F^c(b) + (9/10) J(b) ≤ 1 + (9/10) q(b) for all b, where J and q are means
+  that telescope with the largest magnitude taken away.
+- `Rows.lean`: this inequality follows from an inequality between functions of one real variable. It is
+  proved by hand if the largest magnitude is large or the small ones are very small.
+- `Analytic.lean`, `Normal.lean`, `Sharper.lean`, `Exact.lean`: Fourier bounds for the density of Σ b_j U_j
+  and its distance from the normal law.
+- `Eval.lean`, `Leaf.lean`, `LeafSmall.lean`, `Cells.lean`, `CellSound.lean`, `Regimes.lean`, `Cover.lean`: the
+  remaining compact range is cut into about 190,000 boxes; a verified checker with fixed point numbers
+  proves the inequality on each. The trees of bisections in `Boxes/` and the tables of the cosine and the
+  normal law (`Tables.lean`, `TablesCos.lean`) were written by programs that are not trusted; Lean's kernel
+  checks them (`decide +kernel`, about two minutes in total).
+- `Sharp.lean`: for magnitudes exp(−L^{2k}) the mean tends to the bound. `Simple.lean`: zeros are simple
+  almost surely, and the counts are measurable.
+
+## Random signs (`Shepp/Signs/`)
+
+This proof differs from the one in the paper, which uses Fourier bounds for a lattice walk.
+
+The magnitudes 1 are replaced by nearly equal generic ones (`Perturb.lean`). For k kicks the increment is then at
+most k times a probability for a random sign vector: sum and first moment 0 (k odd), or sum 1 and small first
+moment (k even) (`Walk.lean`). `Count.lean` bounds the first by an exchange argument and the second by
+Sperner's theorem, after pairing the places j and k − j. `Sum.lean` adds up: a finite table and a tail.
+`Mult.lean`: the same with multiplicities. Descartes' rule counts them for all zeros but 1 and −1. A multiple
+zero there needs two sets of places with equal power sums, which is rare enough.
+
+## One kick against all the others (`Shepp/Graded.lean`)
+
+After the negative kick the path is convex, so there are at most two changes of side. If there is one at all,
+every kick of at least the same size comes later; and for a kick smaller than the sum of the others it can't
+happen both for an order and for its reverse.
