@@ -35,6 +35,8 @@ import Shepp
 #print axioms Shepp.Gauss.expectedZeros_gaussian_le_log
 #print axioms Shepp.integral_card_roots_eq
 #print axioms Shepp.expectedZeros_le_harmonic_add_89
+#print axioms Shepp.meanPass_le_27
+#print axioms Shepp.expectedZeros_le_harmonic_add_27
 #print axioms Shepp.Hull.liminf_expectedEdges_le
 #print axioms Shepp.Lower.liminf_law_eq_zero
 #print axioms Shepp.Lower.liminf_law_roots_eq_zero

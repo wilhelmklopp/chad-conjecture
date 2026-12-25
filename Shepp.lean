@@ -21,5 +21,5 @@ import Shepp.Gauss.Main
 import Shepp.Gauss.Multiplicity
 import Shepp.Hull.Degrees
 import Shepp.TheoremE.Multiplicity
-import Shepp.Ceiling.ExplicitS
+import Shepp.Ceiling.Sharp27
 import Shepp.TheoremD.Example

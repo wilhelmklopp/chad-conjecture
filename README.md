@@ -11,7 +11,7 @@ distinct real zeros of a_0 + a_1 x + … + a_n x^n. Write H_m = 1 + 1/2 + … + 
 |---|---|---|
 | S | There is **one** symmetric law with a density such that, for every c < 2, E N_n ≥ c log n for infinitely many n. | `exists_law_frequently_ge` |
 | U | There is one constant C such that E N_n ≤ 2(H_{n+1} − 1) + C for **every** symmetric atomless law and every n ≥ 1. | `exists_harmonic_ceiling` |
-| | With an explicit constant: E N_n ≤ 2(H_{n+1} − 1) + **89** for every symmetric atomless law and every n ≥ 0. | `expectedZeros_le_harmonic_add_89` |
+| | With an explicit constant: E N_n ≤ 2(H_{n+1} − 1) + **27** for every symmetric atomless law and every n ≥ 0. | `expectedZeros_le_harmonic_add_27` |
 | | So the largest value of limsup E N_n / log n over symmetric atomless laws is exactly 2, and it is attained. | `isGreatest_limsup` |
 | | Shepp's conjecture (Moscow Math. J. 10 (2010), p. 809), read as "for every law and ε > 0, E N_n ≤ (1 + ε) log n for all large n", is false, even for symmetric laws with a density. | `not_shepp_conjecture` |
 | E | The exact bound E N_n ≤ 2(H_{n+1} − 1), without C, for **n ≤ 6** and every symmetric atomless law: 1, 5/3, 13/6, 77/30, 29/10, 223/70 for n = 1, …, 6. | `expectedZeros_le_two_harmonic_six` |
@@ -50,7 +50,6 @@ and the points on it lie between them.
 
 - The exact bound E N_n ≤ 2(H_{n+1} − 1), without C, for all symmetric atomless laws and n ≥ 7. It is a
   conjecture; rows G and R are special laws, and rows X and K are related statements.
-- The constant 30 of the accompanying paper in the upper bound; Lean has 89.
 - Anything about non-symmetric laws in the upper bound, or about laws with atoms other than fair signs ±1
   (row R).
 - For Shepp's conjecture: the readings "for infinitely many n" and "whenever the limit exists" are not

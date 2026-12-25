@@ -74,7 +74,15 @@ search; the kernel needs about two minutes for them.
 
 The comparison F^d ≤ F^c + error is done again with explicit errors: the range of the partial sums in random order,
 the exact variance of the coupling, a sharp variance for the swaps, and three ranges for the number of kicks. The
-induction starts at six kicks, where the exact bound is known. The paper's 30 needs further steps.
+induction starts at six kicks, where the exact bound is known.
+
+### The constant 27 (`Sharp*.lean`)
+
+The same comparison with better estimates; the paper has 30. The swap argument is applied with a weight that cancels the linear
+part of the conditional variance (`SharpWeighted.lean`, with Stein's equation for |y| in `SharpStein.lean`); the density of the
+sums is at most 0.77 divided by the norm (`SharpDensity.lean`); the range enters on one side only. Then 27 = 1 + 2 · 12.95 (rounded
+up): 4.972 for 7 to 64 kicks, 7.884 for 64 to 2^40, from a table of 131 rows whose rational inequalities the kernel checks
+(`SharpTable.lean`), and less than 0.08 beyond that (`SharpEnd.lean`).
 
 ## Hull edges and the lower limit (`Shepp/Hull/`, `Shepp/TheoremE/`)
 
