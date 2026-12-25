@@ -28,3 +28,6 @@ import Shepp
 #print axioms Shepp.signs_mean_le
 #print axioms Shepp.expectedZeros_signLaw_le
 #print axioms Shepp.signs_mean_roots_le
+#print axioms Shepp.meanPass_le_half_harmonic_six
+#print axioms Shepp.expectedZeros_le_two_harmonic_six
+#print axioms Shepp.expectedZeros_six_le

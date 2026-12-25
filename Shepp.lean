@@ -16,3 +16,4 @@ import Shepp.Exponents.Theorem
 import Shepp.Graded
 import Shepp.Signs.Main
 import Shepp.Signs.Mult
+import Shepp.Small.DegreeSix

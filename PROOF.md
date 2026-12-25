@@ -48,7 +48,7 @@ are compared with those for kicks at independent uniform times.
   (2/3) f(0) Σ b_j² / (1 − 2ρ f(0)), with ρ the largest magnitude and 2ρ f(0) < 1, by integration by parts
   and log-concavity. The paper follows the same steps with explicit constants, which gives 30.
 
-## The exact bound for n ≤ 5 (`Shepp/Small/`)
+## The exact bound for n ≤ 6 (`Shepp/Small/`)
 
 By the increment formula it is enough, for n ≤ 4, that F^d(b) ≤ 1 for every set b of at most five
 magnitudes. For six magnitudes this fails; there F^d(b) + 2 A(b) ≤ 3 is used, with A(b) the mean of F^d over
@@ -62,6 +62,13 @@ one large natural number, which makes the check fast enough for five and six mag
 `Certificates.lean` and `CertificateSix.lean` (2, 12, 219 and 1,861 leaves for three to six magnitudes)
 were found by a search outside Lean and are not trusted: the checkers are evaluated by Lean's kernel
 (`decide +kernel`, no extra axiom). Each of the two files takes well under a minute.
+
+For seven magnitudes (`DegreeSix.lean`) the bounds are F^d(b) ≤ 1 + c D(b) with D(b) the mean of 1 − F^d over the
+three-element subsets, c = 1/2 for six and 7/4 for seven magnitudes; D(b) has a closed form, a sum over the pairs
+with b_j < 2 b_i. The checker (`SevenRows.lean`, `SevenRoot.lean`) counts, for every choice of the last kick and
+of the signs, the orders whose position has the wrong sign on the whole cone. All counts at one corner are packed
+into one natural number. The trees (`CertificateSeven*.lean`, 707 and 3,801 leaves) were found by an untrusted
+search; the kernel needs about two minutes for them.
 
 ## Random exponents (`Shepp/Exponents/`)
 

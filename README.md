@@ -13,7 +13,7 @@ distinct real zeros of a_0 + a_1 x + … + a_n x^n. Write H_m = 1 + 1/2 + … + 
 | U | There is one constant C such that E N_n ≤ 2(H_{n+1} − 1) + C for **every** symmetric atomless law and every n ≥ 1. | `exists_harmonic_ceiling` |
 | | So the largest value of limsup E N_n / log n over symmetric atomless laws is exactly 2, and it is attained. | `isGreatest_limsup` |
 | | Shepp's conjecture (Moscow Math. J. 10 (2010), p. 809), read as "for every law and ε > 0, E N_n ≤ (1 + ε) log n for all large n", is false, even for symmetric laws with a density. | `not_shepp_conjecture` |
-| E | The exact bound E N_n ≤ 2(H_{n+1} − 1), without C, for **n ≤ 5** and every symmetric atomless law: 1, 5/3, 13/6, 77/30, 29/10 for n = 1, …, 5. | `expectedZeros_le_two_harmonic_five` |
+| E | The exact bound E N_n ≤ 2(H_{n+1} − 1), without C, for **n ≤ 6** and every symmetric atomless law: 1, 5/3, 13/6, 77/30, 29/10, 223/70 for n = 1, …, 6. | `expectedZeros_le_two_harmonic_six` |
 | B | For each n and c < 2(H_{n+1} − 1) some symmetric law with a density has E N_n > c. For the coefficients ± exp(−e^{MU}), U uniform on [0, 1], E N_n → 2(H_{n+1} − 1) as M → ∞. | `exists_law_gt`, `tendsto_expectedZeros_singleLaw` |
 | X | **Random exponents.** For arbitrary a_1, …, a_N > 0, independent fair signs ε_i and independent T_i, uniform on [0, 1], the mean number of positive zeros of Σ ε_i a_i x^{T_i}, counted with multiplicity, is at most 1/2 + 1/3 + … + 1/N, for every N; no smaller bound holds for all a. Almost surely all positive zeros are simple. | `expectedRootsMult_le_harmonic`, `exists_lt_expectedRootsMult`, `ae_simple_roots` |
 | R | **Random signs.** For coefficients ±1, independent and fair, the mean number of real zeros is at most 2(H_{n+1} − 1) for **every** n, also if they are counted with multiplicity. | `signs_mean_roots_le`, `expectedZeros_signLaw_le` |
@@ -40,7 +40,7 @@ sign and `unitLaw` for the uniform law; K `posAt`, `oneNeg` (`Shepp/Graded.lean`
 
 ## What is not proved
 
-- The exact bound E N_n ≤ 2(H_{n+1} − 1), without C, for all symmetric atomless laws and n ≥ 6. It is a
+- The exact bound E N_n ≤ 2(H_{n+1} − 1), without C, for all symmetric atomless laws and n ≥ 7. It is a
   conjecture; row R is a special law, and rows X and K are related statements.
 - A value for C. The accompanying paper has 30; Lean only has "some C".
 - Anything about non-symmetric laws in the upper bound, or about laws with atoms other than fair signs ±1
