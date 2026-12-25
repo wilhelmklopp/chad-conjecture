@@ -70,6 +70,35 @@ of the signs, the orders whose position has the wrong sign on the whole cone. Al
 into one natural number. The trees (`CertificateSeven*.lean`, 707 and 3,801 leaves) were found by an untrusted
 search; the kernel needs about two minutes for them.
 
+### The constant 89 (`Explicit*.lean`)
+
+The comparison F^d ≤ F^c + error is done again with explicit errors: the range of the partial sums in random order,
+the exact variance of the coupling, a sharp variance for the swaps, and three ranges for the number of kicks. The
+induction starts at six kicks, where the exact bound is known. The paper's 30 needs further steps.
+
+## Hull edges and the lower limit (`Shepp/Hull/`, `Shepp/TheoremE/`)
+
+- `Hull/`: a rising edge starts and ends at a record; its mean number is estimated by an integral over the line through
+  the two points (`MainEstimate.lean`), and suitable degrees make it at most (1 + o(1)) log n / 2 (`Degrees.lean`).
+- `TheoremE/`: for the law of row S and the degrees 8 deg(k)² log₂ deg(k) one block decides; every zero belongs to a pair of
+  neighbouring records, with at most two real zeros each, and there are few records.
+
+## Zeros against hull edges (`Shepp/TheoremD/`)
+
+A real zero lies near an edge of the hull of the points (j, log|a_j|). The expected number of zeros that an edge gets is
+estimated by an integral over all lines (`EdgeIntegral.lean`, `Charge.lean`); fair signs give the factor 1/2 (`Half.lean`).
+Edges whose line has a low intercept are few: one more point on each side turns them into records (`Intercept.lean`).
+`Example.lean` gives a law that satisfies the assumptions.
+
+## Gaussian coefficients and multiplicity (`Shepp/Gauss/`)
+
+The Kac–Rice formula is not in Mathlib and is not needed. Two linear forms of independent centred normal variables
+have opposite signs with probability at most s/π if |p|²|q|² ≤ (1 + s²)⟨p, q⟩² and ⟨p, q⟩ > 0 (`Pair.lean`). The zeros in
+(0, 1) are almost surely simple (`Simple.lean`), so they are found as sign changes on fine grids (`Cells.lean`). On
+the grids tanh(Ui/M) and exp(−T(1 − i/M)) the bounds of `Bounds.lean` and Fatou's lemma give
+E N_n ≤ (4/π)(log(1 + 2n)/2 + 1/√2) (`Main.lean`), which is enough for n ≥ 5; smaller degrees are covered by row E.
+`Multiplicity.lean`: a double zero makes −a_0 a critical value of a polynomial, and there are finitely many.
+
 ## Random exponents (`Shepp/Exponents/`)
 
 The sum Σ ε_i a_i x^{T_i} is treated like a polynomial: the coefficients act as kicks at the random times

@@ -17,3 +17,9 @@ import Shepp.Graded
 import Shepp.Signs.Main
 import Shepp.Signs.Mult
 import Shepp.Small.DegreeSix
+import Shepp.Gauss.Main
+import Shepp.Gauss.Multiplicity
+import Shepp.Hull.Degrees
+import Shepp.TheoremE.Multiplicity
+import Shepp.Ceiling.ExplicitS
+import Shepp.TheoremD.Example

@@ -31,3 +31,15 @@ import Shepp
 #print axioms Shepp.meanPass_le_half_harmonic_six
 #print axioms Shepp.expectedZeros_le_two_harmonic_six
 #print axioms Shepp.expectedZeros_six_le
+#print axioms Shepp.expectedZeros_gaussian_le
+#print axioms Shepp.Gauss.expectedZeros_gaussian_le_log
+#print axioms Shepp.integral_card_roots_eq
+#print axioms Shepp.expectedZeros_le_harmonic_add_89
+#print axioms Shepp.Hull.liminf_expectedEdges_le
+#print axioms Shepp.Lower.liminf_law_eq_zero
+#print axioms Shepp.Lower.liminf_law_roots_eq_zero
+#print axioms Shepp.Lower.exists_law_liminf_eq_zero_two_le_limsup
+#print axioms Shepp.Hull.expectedZeros_le_expectedEdges
+#print axioms Shepp.Hull.liminf_expectedZeros_le
+#print axioms Shepp.Hull.theoremD_roots
+#print axioms Shepp.Hull.Example.example_applies
