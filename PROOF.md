@@ -46,7 +46,7 @@ are compared with those for kicks at independent uniform times.
   F^d ≤ F^c + C k^(−1/24). A magnitude that is not small is inserted at a random place; if all are small,
   neighbouring places are swapped. For small magnitudes the mean of |Z|, Z = Σ b_j U_j, is bounded by
   (2/3) f(0) Σ b_j² / (1 − 2ρ f(0)), with ρ the largest magnitude and 2ρ f(0) < 1, by integration by parts
-  and log-concavity. The paper follows the same steps with explicit constants, which gives 30.
+  and log-concavity. The paper's supplement follows the same steps with explicit constants, which gives 30.
 
 ## The exact bound for n ≤ 6 (`Shepp/Small/`)
 
@@ -78,7 +78,7 @@ induction starts at six kicks, where the exact bound is known.
 
 ### The constant 27 (`Sharp*.lean`)
 
-The same comparison with better estimates; the paper has 30. The swap argument is applied with a weight that cancels the linear
+The same comparison with better estimates; the paper's proof by hand gives 30. The swap argument is applied with a weight that cancels the linear
 part of the conditional variance (`SharpWeighted.lean`, with Stein's equation for |y| in `SharpStein.lean`); the density of the
 sums is at most 0.77 divided by the norm (`SharpDensity.lean`); the range enters on one side only. Then 27 = 1 + 2 · 12.95 (rounded
 up): 4.972 for 7 to 64 kicks, 7.884 for 64 to 2^40, from a table of 131 rows whose rational inequalities the kernel checks
@@ -130,7 +130,7 @@ T_i, and by a Descartes argument the zeros in (0, 1) are at most the passages of
 
 ## Random signs (`Shepp/Signs/`)
 
-This proof differs from the one in the paper, which uses Fourier bounds for a lattice walk.
+This is the proof in the supplement of the paper; only the finite table ends earlier here, at 160 instead of 200.
 
 The magnitudes 1 are replaced by nearly equal generic ones (`Perturb.lean`). For k kicks the increment is then at
 most k times a probability for a random sign vector: sum and first moment 0 (k odd), or sum 1 and small first
